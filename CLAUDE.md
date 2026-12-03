@@ -134,7 +134,9 @@ Update it every time a stage finishes: the stage table's status, the stage's own
    Screen version only. **Ran 2026-12-03: works.** YouTube 4K fireplace: 9.9 FPS full screen, boxes aligned
    (DPI ok), fire up to 0.80, alert + beacon on. One false box (fire 0.39) on a dark empty patch.
    **False-alarm test done 2026-12-03:** room, lamp, bright light, red objects -> stayed "Monitoring...", no fire boxes.
-   **Test-video score 2026-12-03: 10 of 12 right (83%)**, counted by eye; which 2 were wrong not recorded.
+   **Test-video score 2026-12-03: 11 of 12 right (92%).** The student first counted 10/12, but one of the two
+   "wrong" ones (AoF07046, foggy night, true answer NONE) was actually correct: fog was not mistaken for smoke.
+   The real miss: WEB11250 (true SMOKE), faint distant smoke seen through a car mirror -> stayed "Monitoring...".
    **Stage 4 finished 2026-12-03** (marked Done in the project log).
 9. **Next:** ask the teacher whether Stage 3 (segmentation) is required and whether a live demo is expected;
    then build the presentation slide deck from the project log.
