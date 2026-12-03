@@ -50,6 +50,9 @@ All numbers are also saved in a claude.ai Sheet called "Fire and Smoke Stage 1 R
 
 **Project log doc:** "Fire and Smoke Detection Project Log" (https://claude.ai/artifact/FceifSJdXeN6pX3cwn3L8h).
 Update it every time a stage finishes: the stage table's status, the stage's own section, and the presentation outline.
+**Graph Q&A study doc:** "Presentation Graph Q&A Guide" (https://claude.ai/artifact/Dpu3cPStE3mtf3623MLbSN): every
+presentation graph explained (how to read, numbers, likely teacher questions + answers), glossary, big-picture questions.
+Note: Ultralytics confusion matrices have columns = TRUE and rows = PREDICTED (the opposite of the Stage 1 matrices).
 
 ## Environments
 - TensorFlow work (Stage 1): the environment used for the notebooks (the one with TensorFlow installed).
