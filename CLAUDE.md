@@ -131,5 +131,8 @@ Update it every time a stage finishes: the stage table's status, the stage's own
    Needs `python -m pip install mss` (plain `pip` launcher is broken by the folder rename). Stop: Ctrl+Shift+Q.
    Reuses AlertTracker/CONF/MODEL_PATH from stage4_alert.py. Has a drawn warning beacon left of the alert bar:
    grey when calm, flashing red with light rays only when the alert is on AND fire (not smoke alone) is seen.
-   Screen version only. Not yet run on the laptop.
+   Screen version only. **Ran 2026-12-03: works.** YouTube 4K fireplace: 9.9 FPS full screen, boxes aligned
+   (DPI ok), fire up to 0.80, alert + beacon on. One false box (fire 0.39) on a dark empty patch.
+   **Remaining for Stage 4:** false-alarm test (room, lamp, red/orange objects), test-video score (x/12),
+   then mark Stage 4 done in the project log. Then: ask teacher about Stage 3 + demo format; build the slide deck.
    Project also cloned onto a second laptop (Python 3.13.5 via `py`; needs its own .venv-yolo and a copy of best.pt).
