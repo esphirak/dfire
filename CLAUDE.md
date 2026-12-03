@@ -20,7 +20,7 @@ Dataset: D-Fire (FireNet optional). Extension: real-time emergency alert system.
 | 1 | CNN classifier: whole photo is none / smoke / fire / both | **Done** |
 | 2 | YOLO detection: boxes around fire and smoke | **Done** |
 | 3 | Segmentation (optional) | Later |
-| 4 | Real-time alert from webcam/video (OpenCV + YOLO, alert after several frames in a row) | **Next** |
+| 4 | Real-time alert from webcam/video (OpenCV + YOLO, alert after several frames in a row) | **Done** |
 
 ## Project folder: `D:\Y3 S1\Project Practicum\dfire`
 - `DFire/` original D-Fire download, already split: `train/images`, `train/labels`, `test/images`, `test/labels`. Do not modify.
@@ -134,6 +134,8 @@ Update it every time a stage finishes: the stage table's status, the stage's own
    Screen version only. **Ran 2026-12-03: works.** YouTube 4K fireplace: 9.9 FPS full screen, boxes aligned
    (DPI ok), fire up to 0.80, alert + beacon on. One false box (fire 0.39) on a dark empty patch.
    **False-alarm test done 2026-12-03:** room, lamp, bright light, red objects -> stayed "Monitoring...", no fire boxes.
-   **Remaining for Stage 4:** test-video score (x/12),
-   then mark Stage 4 done in the project log. Then: ask teacher about Stage 3 + demo format; build the slide deck.
+   **Test-video score 2026-12-03: 10 of 12 right (83%)**, counted by eye; which 2 were wrong not recorded.
+   **Stage 4 finished 2026-12-03** (marked Done in the project log).
+9. **Next:** ask the teacher whether Stage 3 (segmentation) is required and whether a live demo is expected;
+   then build the presentation slide deck from the project log.
    Project also cloned onto a second laptop (Python 3.13.5 via `py`; needs its own .venv-yolo and a copy of best.pt).
