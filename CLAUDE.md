@@ -53,6 +53,10 @@ Update it every time a stage finishes: the stage table's status, the stage's own
 **Graph Q&A study doc:** "Presentation Graph Q&A Guide" (https://claude.ai/artifact/Dpu3cPStE3mtf3623MLbSN): every
 presentation graph explained (how to read, numbers, likely teacher questions + answers), glossary, big-picture questions.
 Note: Ultralytics confusion matrices have columns = TRUE and rows = PREDICTED (the opposite of the Stage 1 matrices).
+**Slide deck:** "Fire and Smoke Detection" (https://claude.ai/artifact/GBkf419ZHsmHPHXZiVwtYo), 16 slides built 2026-12-07:
+cover, problem, approach (4 stages), data, Stage 1 (CNN overfit, MobileNetV2), Stage 2 (why YOLO, training curves,
+test results, confusion matrix, threshold), Stage 4 (alert rule, live demo, tests), limitations, conclusion. Speaker
+notes on every slide. Cover still has placeholders [Your name] [Student ID] [Course] [Date].
 
 ## Environments
 - TensorFlow work (Stage 1): the environment used for the notebooks (the one with TensorFlow installed).
