@@ -36,7 +36,7 @@ Older notes below use the new names. In slides and docs, call the teacher's CNN 
 - `Fire_Stage1_Improved.ipynb` MobileNetV2 transfer learning (224x224, augmentation, early stopping). Saves `models/fire_mobilenet_stageB.keras`.
 - `history/` training logs (CSV, one row per epoch): `history_fire.csv` (baseline CNN), `history_fire_mobilenet_stageA.csv`,
   `history_fire_mobilenet_stageB.csv`. Both Stage 1 notebooks read and write them there (moved here 2026-12-07).
-- `pictures/` (laptop only, not in git): presentation pictures, e.g. Stage 2 `results.png`, `test_BoxPR_curve.png`,
+- `graphs/` (laptop only, not in git): presentation graphs and pictures, e.g. Stage 2 `results.png`, `test_BoxPR_curve.png`,
   `test_confusion_matrix.png`, and `beacon_preview.png`. No code reads them. Moved here 2026-12-07.
 - `dfire.yaml` YOLO data config (see Stage 2).
 - `COMMANDS.txt` plain-language cheat sheet of every command (setup, alert, test video, errors). Keep it updated when commands change.
