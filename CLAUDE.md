@@ -34,6 +34,8 @@ Older notes below use the new names. In slides and docs, call the teacher's CNN 
   Counts: train 1530/1530/803/1530, val 270/270/141/270, test 400/400/220/400 (none/smoke/fire/both).
 - `Fire_Stage1_CNN.ipynb` teacher's CNN adapted to 4 classes (200x200, 10 epochs, class weights). Saves `models/fire_cnn_stage1.h5`.
 - `Fire_Stage1_Improved.ipynb` MobileNetV2 transfer learning (224x224, augmentation, early stopping). Saves `models/fire_mobilenet_stageB.keras`.
+- `history/` training logs (CSV, one row per epoch): `history_fire.csv` (baseline CNN), `history_fire_mobilenet_stageA.csv`,
+  `history_fire_mobilenet_stageB.csv`. Both Stage 1 notebooks read and write them there (moved here 2026-12-07).
 - `dfire.yaml` YOLO data config (see Stage 2).
 - `COMMANDS.txt` plain-language cheat sheet of every command (setup, alert, test video, errors). Keep it updated when commands change.
 
