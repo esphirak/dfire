@@ -22,3 +22,6 @@ alerts/
 
 # test videos
 *.mp4
+
+# presentation pictures (kept on the laptop)
+pictures/
