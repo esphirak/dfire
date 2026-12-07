@@ -66,6 +66,9 @@ Note: Ultralytics confusion matrices have columns = TRUE and rows = PREDICTED (t
 cover, problem, approach (4 stages), data, Stage 1 (CNN overfit, MobileNetV2), Stage 2 (why YOLO, training curves,
 test results, confusion matrix, threshold), Stage 3 (alert rule, live demo, tests), limitations, conclusion. Speaker
 notes on every slide. Cover still has placeholders [Your name] [Student ID] [Course] [Date].
+**The student now edits the deck in Canva: design "Fire Detection" (id DAHdAUhmBVs). Make deck changes there.** Saved 2026-12-07:
+"Baseline CNN" wording (slides 5-6); 3 stages on slide 3; alert slides 12-14 and conclusion = Stage 3; segmentation
+under "Future work" on slide 15. The speaker notes did not come across into Canva.
 
 ## Environments
 - TensorFlow work (Stage 1): the environment used for the notebooks (the one with TensorFlow installed).
