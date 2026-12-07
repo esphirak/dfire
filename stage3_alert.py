@@ -1,14 +1,14 @@
 """
-Stage 4: real-time fire and smoke alert.
+Stage 3: real-time fire and smoke alert.
 
 Watches a webcam or a video file, draws the YOLO boxes live, and shows a red ALERT
 only when fire or smoke is seen in most of the last few frames, so one odd frame
 does not set it off. Each time an alert starts, a snapshot is saved in alerts/.
 
 Run from the project folder, with .venv-yolo active:
-    python stage4_alert.py                     # webcam
-    python stage4_alert.py --source my_video.mp4
-    python stage4_alert.py --source my_video.mp4 --display-height 900   # bigger window
+    python stage3_alert.py                     # webcam
+    python stage3_alert.py --source my_video.mp4
+    python stage3_alert.py --source my_video.mp4 --display-height 900   # bigger window
 Press Q in the video window to stop. The window can also be resized with the mouse.
 """
 import argparse

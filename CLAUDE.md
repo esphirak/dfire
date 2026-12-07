@@ -19,8 +19,13 @@ Dataset: D-Fire (FireNet optional). Extension: real-time emergency alert system.
 |---|---|---|
 | 1 | CNN classifier: whole photo is none / smoke / fire / both | **Done** |
 | 2 | YOLO detection: boxes around fire and smoke | **Done** |
-| 3 | Segmentation (optional) | Later |
-| 4 | Real-time alert from webcam/video (OpenCV + YOLO, alert after several frames in a row) | **Done** |
+| 3 | Real-time alert from webcam/video (OpenCV + YOLO, alert after several frames in a row) | **Done** |
+| Future work | Segmentation (not done; presented as future work, not as a skipped stage) | Not started |
+
+**Renumbered 2026-12-07:** the real-time alert used to be "Stage 4" with segmentation as "Stage 3". The student asked
+to make the alert Stage 3 and move segmentation to future work, so nothing looks skipped. Files were renamed:
+`stage4_alert.py` -> `stage3_alert.py`, `stage4_screen.py` -> `stage3_screen.py`, `RUN_STAGE4.txt` -> `RUN_STAGE3.txt`.
+Older notes below use the new names. In slides and docs, call the teacher's CNN the "baseline CNN".
 
 ## Project folder: `D:\Y3 S1\Project Practicum\dfire`
 - `DFire/` original D-Fire download, already split: `train/images`, `train/labels`, `test/images`, `test/labels`. Do not modify.
@@ -55,7 +60,7 @@ presentation graph explained (how to read, numbers, likely teacher questions + a
 Note: Ultralytics confusion matrices have columns = TRUE and rows = PREDICTED (the opposite of the Stage 1 matrices).
 **Slide deck:** "Fire and Smoke Detection" (https://claude.ai/artifact/GBkf419ZHsmHPHXZiVwtYo), 16 slides built 2026-12-07:
 cover, problem, approach (4 stages), data, Stage 1 (CNN overfit, MobileNetV2), Stage 2 (why YOLO, training curves,
-test results, confusion matrix, threshold), Stage 4 (alert rule, live demo, tests), limitations, conclusion. Speaker
+test results, confusion matrix, threshold), Stage 3 (alert rule, live demo, tests), limitations, conclusion. Speaker
 notes on every slide. Cover still has placeholders [Your name] [Student ID] [Course] [Date].
 
 ## Environments
@@ -104,7 +109,7 @@ notes on every slide. Cover still has placeholders [Your name] [Student ID] [Cou
    Fire is harder than smoke (fire boxes are often tiny, e.g. small flames at night). Trained all 60 epochs; val mAP50 plateaued ~0.785
    from epoch ~40 (val 0.787 vs test 0.779, so no leak). Smoke/fire almost never confused (test: 30 fire->smoke, 18 smoke->fire);
    missed: 81 smoke, 172 fire. Confusion-matrix background counts are at conf 0.001, not real false alarms.
-   Best F1 0.75 at confidence ~0.34 -> starting threshold for Stage 4. Plots are in the laptop project folder.
+   Best F1 0.75 at confidence ~0.34 -> starting threshold for Stage 3. Plots are in the laptop project folder.
 7. **Stage 2 finished 2026-11-26.** Trained model is at `models/yolo_stage2/best.pt` (5.3 MB; git-ignored).
    Gotchas met on the way:
    - A `.pt` file is a zip inside: Windows/browser may save it as `best.zip`. Never "Extract All"; just rename to `best.pt`.
@@ -115,9 +120,9 @@ notes on every slide. Cover still has placeholders [Your name] [Student ID] [Cou
    `$f = Get-ChildItem DFire\test\labels\*.txt | Where-Object { (Get-Content $_) -match '^1 ' } | Get-Random`,
    then `yolo predict model=models/yolo_stage2/best.pt source="DFire\test\images\$($f.BaseName).jpg" conf=0.34`.
    AoF07894.jpg (night camera frame): tiny distant flame boxed as fire 0.72. Results go to `runs/detect/predict-N`.
-8. **Next: Stage 4, real-time alert.** Small Python script: OpenCV reads webcam or a video file, runs `best.pt` each frame
+8. **Next: Stage 3, real-time alert.** Small Python script: OpenCV reads webcam or a video file, runs `best.pt` each frame
    (conf ~0.34), draws boxes live, raises ALERT only when fire/smoke is seen in several consecutive frames.
-   **Written 2026-11-26: `stage4_alert.py`.** `python stage4_alert.py` (webcam) or `--source video.mp4`. Alert rule:
+   **Written 2026-11-26: `stage3_alert.py`.** `python stage3_alert.py` (webcam) or `--source video.mp4`. Alert rule:
    ALERT when at least 5 of the last 8 frames had fire or smoke (AlertTracker); snapshot saved to `alerts/` (git-ignored)
    when an alert starts; shows FPS; Q quits.
    **First laptop run 2026-11-26: works.** Webcam at 16.7 FPS on CPU. Wildfire video on a phone held to the webcam:
@@ -128,15 +133,15 @@ notes on every slide. Cover still has placeholders [Your name] [Student ID] [Cou
    Tall/vertical videos: the window is shrunk to fit (default max 720 px tall, 1280 wide; `--display-height 900` for bigger)
    and can be resized with the mouse; the model still sees the full-size frame. FPS now bottom-left.
    Several videos in a row: put them in `videos\` and run
-   `foreach ($v in Get-ChildItem videos\*.mp4) { python stage4_alert.py --source $v.FullName }` (Q = next video, Ctrl+C = stop).
+   `foreach ($v in Get-ChildItem videos\*.mp4) { python stage3_alert.py --source $v.FullName }` (Q = next video, Ctrl+C = stop).
    **`make_test_video.py`** (2026-11-26): builds a 60 s `test_video.mp4` from random D-Fire TEST photos cycling
    none -> smoke -> fire -> both, 5 s each, true answer written under each photo (top 60 px left free for the alert banner).
-   `python make_test_video.py [--seed N]`, then `python stage4_alert.py --source test_video.mp4`. Still photos, not moving fire.
-   **`stage4_screen.py`** (2026-11-27): screen version. mss grabs the screen, the model runs on it, and a
+   `python make_test_video.py [--seed N]`, then `python stage3_alert.py --source test_video.mp4`. Still photos, not moving fire.
+   **`stage3_screen.py`** (2026-11-27): screen version. mss grabs the screen, the model runs on it, and a
    transparent, click-through, always-on-top tkinter layer draws the boxes + alert over the screen; the layer is
    excluded from capture (SetWindowDisplayAffinity WDA_EXCLUDEFROMCAPTURE) so the model doesn't see its own boxes.
    Needs `python -m pip install mss` (plain `pip` launcher is broken by the folder rename). Stop: Ctrl+Shift+Q.
-   Reuses AlertTracker/CONF/MODEL_PATH from stage4_alert.py. Has a drawn warning beacon left of the alert bar:
+   Reuses AlertTracker/CONF/MODEL_PATH from stage3_alert.py. Has a drawn warning beacon left of the alert bar:
    grey when calm, flashing red with light rays only when the alert is on AND fire (not smoke alone) is seen.
    Screen version only. **Ran 2026-12-03: works.** YouTube 4K fireplace: 9.9 FPS full screen, boxes aligned
    (DPI ok), fire up to 0.80, alert + beacon on. One false box (fire 0.39) on a dark empty patch.
@@ -144,7 +149,7 @@ notes on every slide. Cover still has placeholders [Your name] [Student ID] [Cou
    **Test-video score 2026-12-03: 11 of 12 right (92%).** The student first counted 10/12, but one of the two
    "wrong" ones (AoF07046, foggy night, true answer NONE) was actually correct: fog was not mistaken for smoke.
    The real miss: WEB11250 (true SMOKE), faint distant smoke seen through a car mirror -> stayed "Monitoring...".
-   **Stage 4 finished 2026-12-03** (marked Done in the project log).
-9. **Next:** ask the teacher whether Stage 3 (segmentation) is required and whether a live demo is expected;
+   **Stage 3 finished 2026-12-03** (marked Done in the project log).
+9. **Next:** ask the teacher whether segmentation (now future work) is required and whether a live demo is expected;
    then build the presentation slide deck from the project log.
    Project also cloned onto a second laptop (Python 3.13.5 via `py`; needs its own .venv-yolo and a copy of best.pt).

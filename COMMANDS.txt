@@ -24,26 +24,26 @@ git stash
 git pull
 
 
-3. REAL-TIME ALERT (STAGE 4)
+3. REAL-TIME ALERT (STAGE 3)
 ----------------------------
 # Laptop's built-in webcam:
-python stage4_alert.py
+python stage3_alert.py
 
 # External webcam (usually 1; try 2 if 1 doesn't work):
-python stage4_alert.py --source 1
+python stage3_alert.py --source 1
 
 # Which camera numbers exist? (prints e.g. [0, 1])
 python -c "import cv2; print([i for i in range(5) if cv2.VideoCapture(i).isOpened()])"
 
 # A video file (use quotes if the path has spaces):
-python stage4_alert.py --source videos\fire1.mp4
-python stage4_alert.py --source "D:\Videos\my fire clip.mp4"
+python stage3_alert.py --source videos\fire1.mp4
+python stage3_alert.py --source "D:\Videos\my fire clip.mp4"
 
 # Bigger window (good for tall/vertical videos; default is 720):
-python stage4_alert.py --source videos\fire1.mp4 --display-height 900
+python stage3_alert.py --source videos\fire1.mp4 --display-height 900
 
 # Several videos in a row (put them all in the videos folder first):
-foreach ($v in Get-ChildItem videos\*.mp4) { Write-Host "Now playing: $($v.Name)"; python stage4_alert.py --source $v.FullName }
+foreach ($v in Get-ChildItem videos\*.mp4) { Write-Host "Now playing: $($v.Name)"; python stage3_alert.py --source $v.FullName }
 # For .avi or .mov videos too, change *.mp4 to *.*
 
 # HOW TO STOP:
@@ -53,8 +53,8 @@ foreach ($v in Get-ChildItem videos\*.mp4) { Write-Host "Now playing: $($v.Name)
 
 # Watch your whole SCREEN, with boxes drawn on top of whatever you're watching (Windows only):
 python -m pip install mss
-python stage4_screen.py
-python stage4_screen.py --monitor 2      # second screen
+python stage3_screen.py
+python stage3_screen.py --monitor 2      # second screen
 # Stop with Ctrl+Shift+Q (works from any window). Mouse clicks go through the boxes as normal.
 # The window can be resized with the mouse.
 
@@ -64,7 +64,7 @@ python stage4_screen.py --monitor 2      # second screen
 # Needs the DFire folder (only on the laptop that has the dataset).
 # Makes test_video.mp4: 1 minute, none -> smoke -> fire -> both, 5 seconds each, true answer written underneath.
 python make_test_video.py
-python stage4_alert.py --source test_video.mp4
+python stage3_alert.py --source test_video.mp4
 
 # A different random set of photos (any number):
 python make_test_video.py --seed 2
@@ -143,7 +143,7 @@ Nothing happens when pressing Q
 
 8. KEY NUMBERS (for the presentation)
 -------------------------------------
-Stage 1  Teacher's CNN: 70.14% test accuracy     MobileNetV2: 78.87%
+Stage 1  Baseline CNN: 70.14% test accuracy     MobileNetV2: 78.87%
 Stage 2  YOLO26n on 4,306 test photos: mAP50 0.779 (smoke 0.843, fire 0.715), precision 0.783, recall 0.731
-Stage 4  Webcam on this laptop (no GPU): about 16.7 frames per second
+Stage 3  Webcam on this laptop (no GPU): about 16.7 frames per second
          Alert rule: fire or smoke in at least 5 of the last 8 frames.  Confidence threshold: 0.34

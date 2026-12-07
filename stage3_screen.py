@@ -1,5 +1,5 @@
 """
-Stage 4 (screen version): watch your SCREEN for fire and smoke, and draw the boxes
+Stage 3 (screen version): watch your SCREEN for fire and smoke, and draw the boxes
 and the alert in a see-through layer on top of whatever you are looking at
 (a YouTube video, a photo, a CCTV viewer...). Windows only.
 
@@ -7,8 +7,8 @@ You can keep using your computer normally: mouse clicks go straight through the 
 
 Run from the project folder, with .venv-yolo active:
     python -m pip install mss        (one time only)
-    python stage4_screen.py
-    python stage4_screen.py --monitor 2      # a second screen
+    python stage3_screen.py
+    python stage3_screen.py --monitor 2      # a second screen
 
 Stop: press Ctrl+Shift+Q (works from any window), or Ctrl+C in the terminal.
 """
@@ -23,7 +23,7 @@ import mss
 import numpy as np
 from ultralytics import YOLO
 
-from stage4_alert import CONF, MODEL_PATH, SNAPSHOT_DIR, AlertTracker
+from stage3_alert import CONF, MODEL_PATH, SNAPSHOT_DIR, AlertTracker
 
 KEY_COLOUR = '#010101'      # this colour becomes see-through; near-black so text edges look clean
 BOX_COLOURS = {'fire': '#ff3b30', 'smoke': '#3b82f6'}

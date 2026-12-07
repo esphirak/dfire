@@ -1,5 +1,5 @@
 """
-Make a test video for stage4_alert.py from real D-Fire test photos.
+Make a test video for stage3_alert.py from real D-Fire test photos.
 
 The video cycles through none -> smoke -> fire -> both, showing one photo for a few
 seconds each, with the TRUE answer written under the photo. The photos come from
@@ -9,7 +9,7 @@ Run from the project folder, with .venv-yolo active:
     python make_test_video.py
     python make_test_video.py --seconds 60 --per-photo 5 --seed 7
 Then test the alert on it:
-    python stage4_alert.py --source test_video.mp4
+    python stage3_alert.py --source test_video.mp4
 """
 import argparse
 import random
@@ -21,7 +21,7 @@ import numpy as np
 TEST_DIR = Path('DFire/test')
 ORDER = ['none', 'smoke', 'fire', 'both']
 WIDTH, HEIGHT = 1280, 720
-TOP_SPACE = 60       # kept empty so stage4_alert.py's banner does not cover the photo
+TOP_SPACE = 60       # kept empty so stage3_alert.py's banner does not cover the photo
 CAPTION_SPACE = 50   # bar at the bottom with the true answer
 FPS = 15
 

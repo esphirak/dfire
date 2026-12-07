@@ -17,7 +17,7 @@ runs/
 
 # test images
 bus.jpg
-# Stage 4 alert snapshots
+# Stage 3 alert snapshots
 alerts/
 
 # test videos
